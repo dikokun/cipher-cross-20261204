@@ -57,8 +57,14 @@ CC.selectEntry = function (state, label) {
   const entry = CC.entryByLabel(state, label);
   if (!entry) return;
   state.activeLabel = label;
-  state.selectedCell = entry.cells[0].slice();
-  state.selectedGlyph = CC.glyphAt(state, entry.cells[0][0], entry.cells[0][1]);
+  // Land on the first cell whose glyph is still blank — that is the cell
+  // the player jumped to this entry to work on; the first cell is
+  // usually a crossing letter that is already known.
+  const target = entry.cells.filter(function (cell) {
+    return !state.assign[CC.glyphAt(state, cell[0], cell[1])];
+  })[0] || entry.cells[0];
+  state.selectedCell = target.slice();
+  state.selectedGlyph = CC.glyphAt(state, target[0], target[1]);
 };
 
 CC.doCommit = function (state) {
@@ -80,10 +86,13 @@ CC.doCommit = function (state) {
   CC.afterMove(state);
 };
 
-// Shared post-move bookkeeping: a fully correct grid ends the round at
-// once, paying every cell that no commit has covered yet.
+// Shared post-move bookkeeping: when the last entry locks, the round
+// ends at once.
 CC.afterMove = function (state) {
-  if (!state.over && CC.allCorrect(state)) {
+  // The round is won by committing, not by lettering: it ends when every
+  // entry is locked in brass. A grid that is merely lettered correctly
+  // still owes its commits — that risk is the game.
+  if (!state.over && state.entries.every(function (e) { return state.locked[e.label]; })) {
     for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
       const k = CC.key(r, c);
       if (state.grid[r][c] && !state.paid[k]) { state.paid[k] = true; state.cellsScore += 10; }

@@ -53,6 +53,9 @@ CC.entryByLabel = function (state, label) {
 // lifts the slashes on every cell of that glyph: the mark was against the
 // old letter, not the cell.
 CC.assignLetter = function (state, glyph, letter) {
+  // A brass glyph — every entry using it already locked — is final:
+  // retyping it would rewrite words the player has already banked.
+  if (letter && state.assign[glyph] && state.assign[glyph] !== letter && CC.glyphBrass(state, glyph)) return;
   if (letter) state.assign[glyph] = letter; else delete state.assign[glyph];
   for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
     if (state.grid[r][c] && CC.glyphAt(state, r, c) === glyph) delete state.slashed[CC.key(r, c)];

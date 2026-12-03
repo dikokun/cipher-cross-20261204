@@ -38,7 +38,17 @@ CC.startRound = function (index, seed) {
       s.timeLeft = Math.max(0, s.timeLeft - 0.1);
       CC.renderHUD(s);
       if (s.timeLeft <= 0) {
-        CC.finishRound(s, false);
+        // A fully lettered grid at the buzzer still counts as a solve —
+        // it banks its cells, but none of the commit bonuses it skipped.
+        if (CC.allCorrect(s)) {
+          for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+            const k = CC.key(r, c);
+            if (s.grid[r][c] && !s.paid[k]) { s.paid[k] = true; s.cellsScore += 10; }
+          }
+          CC.finishRound(s, true);
+        } else {
+          CC.finishRound(s, false);
+        }
         CC.showEnd(s);
       }
     }, 100);
