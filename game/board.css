@@ -1,0 +1,83 @@
+/* CIPHER CROSS — the board, the clue rail and the key rack. */
+#play-row { flex: 1; display: flex; gap: 18px; padding: 16px 20px 8px; min-height: 0; }
+
+/* clue rail */
+#clues { width: 302px; background: #12151F; border: 1.5px solid #2A3049; border-radius: 12px; padding: 14px 16px; overflow: hidden; display: flex; flex-direction: column; }
+.score-block { margin-top: auto; border-top: 1px dashed #2A3049; padding-top: 11px; font-size: 13.5px; line-height: 1.75; color: #9AA3B5; }
+.score-block .clue-head { margin-bottom: 4px; }
+.score-block b { color: #D8A657; }
+#rack-progress { margin-top: 12px; font-size: 13px; letter-spacing: 1.6px; color: #9AA3B5; border-top: 1px dashed #2A3049; padding-top: 10px; }
+#rack-progress b { color: #D8A657; }
+.clue-head { font-size: 12px; letter-spacing: 3px; color: #737B8C; margin: 6px 0 8px; }
+.clue-head:first-child { margin-top: 0; }
+.clue {
+  padding: 7px 9px; border-radius: 7px; margin-bottom: 5px; cursor: pointer;
+  font-size: 15.5px; line-height: 1.35; color: #C9CFDB; border-left: 3px solid transparent;
+}
+.clue b { color: #D8A657; margin-right: 7px; font-size: 14px; }
+.clue.active { background: #1D2334; border-left-color: #D8A657; color: #ECE5D8; }
+.clue.locked { color: #6E7688; }
+.clue.locked b { color: #8A6526; }
+.clue.locked::after { content: " ✓"; color: #D8A657; }
+
+/* board */
+#board-wrap { flex: 1; display: flex; align-items: flex-start; justify-content: center; position: relative; padding-top: 4px; }
+#board {
+  display: grid; grid-template-columns: repeat(7, 74px); grid-template-rows: repeat(7, 74px);
+  gap: 7px; padding: 14px; background: #12151F; border: 1.5px solid #2A3049; border-radius: 14px;
+}
+.cell { border-radius: 9px; position: relative; }
+.cell.black { background: #0B0D12; box-shadow: inset 0 0 0 1.5px #1A1F2E; }
+.cell.open { background: #212736; box-shadow: inset 0 2px 0 rgba(255,255,255,.07); cursor: pointer; }
+.cell.open.in-entry { background: #28304A; }
+.cell.open.selected { outline: 3px solid #D8A657; outline-offset: -1px; }
+.cell.open.locked-cell { box-shadow: inset 0 2px 0 rgba(255,255,255,.07), inset 0 -5px 0 #D8A657; }
+.cell .slug { position: absolute; top: 5px; left: 6px; line-height: 0; }
+.cell .letter {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 37px; font-weight: 800; color: #ECE5D8; padding-top: 12px;
+}
+.cell.unassigned .letter { color: transparent; }
+.cell .slash {
+  position: absolute; inset: 0; border-radius: 9px; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 2px), #E2604C calc(50% - 2px), #E2604C calc(50% + 2px), transparent calc(50% + 2px));
+}
+.cell.pop { animation: pop .12s ease-out; }
+@keyframes pop { 50% { transform: scale(1.05); } }
+#board.shake { animation: shake .3s ease-in-out; }
+@keyframes shake { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } }
+#toast {
+  position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
+  background: #E2604C; color: #fff; font-size: 21px; font-weight: 800; letter-spacing: 1.5px;
+  padding: 10px 22px; border-radius: 9px; box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+#toast.good { background: #C1913B; color: #171106; }
+#read-card {
+  position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%);
+  background: #12151F; border: 2px solid #D8A657; color: #ECE5D8; border-radius: 12px;
+  font-size: 24px; font-weight: 800; letter-spacing: 3px; padding: 18px 30px; text-align: center;
+}
+#read-card span { display: block; font-size: 13.5px; letter-spacing: .5px; font-weight: 400; color: #9AA3B5; margin-top: 6px; }
+
+/* key rack */
+#rack-wrap { width: 252px; background: #12151F; border: 1.5px solid #2A3049; border-radius: 12px; padding: 14px 14px 10px; }
+.rack-title { font-size: 12px; letter-spacing: 3px; color: #737B8C; margin-bottom: 10px; }
+#rack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.chip {
+  background: #212736; border-radius: 8px; padding: 6px 0 5px; text-align: center; cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.07); border: 2px solid transparent;
+}
+.chip.selected { border-color: #D8A657; }
+.chip .chip-letter { font-size: 19px; font-weight: 800; color: #ECE5D8; height: 23px; line-height: 23px; }
+.chip.empty .chip-letter { color: #4A5268; }
+.chip.brass { background: linear-gradient(180deg, #D8A657, #B98A35); }
+.chip.brass .chip-letter { color: #171106; }
+.chip.brass svg { filter: brightness(0) invert(0); }
+.rack-note { font-size: 12px; color: #737B8C; margin-top: 10px; line-height: 1.4; }
+
+/* action bar */
+#action-bar {
+  display: flex; align-items: center; gap: 20px; padding: 10px 22px 16px;
+}
+#hint-line { flex: 1; font-size: 16px; color: #9AA3B5; }
+#hint-line b { color: #D8A657; }

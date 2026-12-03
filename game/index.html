@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CIPHER CROSS — a cryptogram crossword</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="hud">
+    <div id="wordmark">CIPHER <span>CROSS</span></div>
+    <div class="hud-cell"><label>ROUND</label><div id="hud-round">1 / 12</div></div>
+    <div class="hud-cell"><label>SCORE</label><div id="hud-score">0</div></div>
+    <div class="hud-cell"><label>CLOCK</label><div id="hud-clock">90.0</div></div>
+  </header>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <div class="howto-card">
+      <div class="howto-title">CIPHER CROSS</div>
+      <div class="howto-sub">A crossword written in a substitution cipher.<br>Every letter is a shape. Crack the key.</div>
+      <div class="rules">
+        <div class="rule"><div class="rule-num">1</div><div class="rule-text"><b>One glyph = one letter.</b> The same shape always hides the same letter, in every word on the grid.</div></div>
+        <div class="rule"><div class="rule-num">2</div><div class="rule-text"><b>Type a letter</b> for the selected glyph and it fills <b>every cell</b> of that glyph at once. Crossing words expose each other.</div></div>
+        <div class="rule"><div class="rule-num">3</div><div class="rule-text"><b>Nothing is confirmed until you press ENTER.</b> A clean entry locks in brass and pays. A wrong one costs 30 and slashes the bad cells.</div></div>
+      </div>
+      <div class="demo-row" id="demo-row"></div>
+      <div class="howto-stats">90 SECONDS &nbsp;·&nbsp; 33 CELLS &nbsp;·&nbsp; 6 ENTRIES &nbsp;·&nbsp; 12 ROUNDS &nbsp;·&nbsp; GLYPH COLOURS ARE DECORATION ONLY</div>
+      <button id="btn-play" class="btn-brass">READ THE GRID — PLAY</button>
+      <div class="howto-keys">CLICK a cell or a rack chip to pick a glyph &nbsp;·&nbsp; A–Z assign &nbsp;·&nbsp; BACKSPACE clears &nbsp;·&nbsp; TAB next glyph &nbsp;·&nbsp; ENTER commits the entry</div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <div id="play-row">
+      <aside id="clues"></aside>
+      <main id="board-wrap">
+        <div id="board"></div>
+        <div id="toast" class="hidden"></div>
+        <div id="read-card" class="hidden">READ THE GRID<span>The clock starts on your first move</span></div>
+      </main>
+      <aside id="rack-wrap">
+        <div class="rack-title">KEY RACK</div>
+        <div id="rack"></div>
+        <div class="rack-note">Only glyphs in this puzzle are shown.</div>
+        <div id="rack-progress"></div>
+      </aside>
+    </div>
+    <footer id="action-bar">
+      <div id="hint-line">Click a cell, then type the letter you think its glyph hides.</div>
+      <button id="btn-commit" class="btn-brass">ENTER — COMMIT ENTRY</button>
+    </footer>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-end" class="screen hidden">
+    <div class="end-card">
+      <div id="end-stamp">SOLVED</div>
+      <div id="end-ledger"></div>
+      <div id="end-total-row"><span>TOTAL</span><b id="end-total">0</b></div>
+      <div id="end-meta"><span id="end-grade">GRADE B</span><span id="end-best">BEST 0</span><span id="end-round">ROUND 1 OF 12</span></div>
+      <div id="end-solution" class="hidden"></div>
+      <div class="end-buttons">
+        <button id="btn-next" class="btn-brass">NEXT ROUND</button>
+        <button id="btn-review" class="btn-ghost">REVIEW GRID</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="sigils.js"></script>
+<script src="puzzles.js"></script>
+<script src="state.js"></script>
+<script src="score.js"></script>
+<script src="render.js"></script>
+<script src="input.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

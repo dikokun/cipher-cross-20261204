@@ -1,0 +1,83 @@
+/* CIPHER CROSS — theme and screens. Struck Brass: dark ink board, brass
+   for everything earned, coral for everything lost. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0B0D12; color: #ECE5D8;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden; user-select: none;
+}
+.mono, #hud-clock, #hud-score, .ledger-row, #end-total { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+#app { width: 1280px; height: 800px; margin: 0 auto; display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+/* header */
+#hud {
+  height: 64px; display: flex; align-items: center; gap: 34px;
+  padding: 0 26px; border-bottom: 2px solid #8A6526;
+  background: #10131C;
+}
+#wordmark { font-size: 27px; font-weight: 800; letter-spacing: 3px; color: #ECE5D8; margin-right: auto; }
+#wordmark span { color: #D8A657; }
+.hud-cell label { display: block; font-size: 10px; letter-spacing: 2.5px; color: #737B8C; }
+.hud-cell div { font-size: 23px; font-weight: 700; color: #ECE5D8; }
+#hud-clock.low { color: #E2604C; }
+
+.screen { flex: 1; display: flex; flex-direction: column; }
+
+/* how to play */
+#screen-howto { align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 30%, #171C29 0%, #0B0D12 70%); }
+.howto-card { width: 760px; text-align: center; padding: 10px 30px; }
+.howto-title { font-size: 58px; font-weight: 800; letter-spacing: 6px; color: #D8A657; }
+.howto-sub { font-size: 19px; line-height: 1.45; color: #C9CFDB; margin: 8px 0 20px; }
+.rules { text-align: left; margin: 0 auto 16px; width: 660px; }
+.rule { display: flex; gap: 14px; margin-bottom: 11px; align-items: flex-start; }
+.rule-num {
+  flex: 0 0 30px; height: 30px; border-radius: 50%; background: #D8A657; color: #0B0D12;
+  font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center;
+}
+.rule-text { font-size: 16.5px; line-height: 1.42; color: #D8DCE6; padding-top: 4px; }
+.rule-text b { color: #D8A657; }
+.demo-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 14px 0 16px; }
+.demo-cell {
+  width: 74px; height: 74px; border-radius: 9px; background: #212736;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.08);
+}
+.demo-cell .demo-letter { font-size: 21px; font-weight: 800; color: #ECE5D8; height: 24px; }
+.demo-arrow { font-size: 26px; color: #737B8C; }
+.demo-note { font-size: 13px; color: #737B8C; width: 170px; text-align: left; line-height: 1.4; }
+.howto-stats { font-size: 13px; letter-spacing: 1.6px; color: #9AA3B5; margin-bottom: 16px; }
+.btn-brass {
+  background: linear-gradient(180deg, #E3B566, #C1913B); color: #171106; border: none;
+  font-size: 17px; font-weight: 800; letter-spacing: 1.5px; padding: 13px 30px; border-radius: 8px;
+  cursor: pointer; box-shadow: 0 3px 0 #8A6526;
+}
+.btn-brass:hover { filter: brightness(1.07); }
+.btn-ghost {
+  background: transparent; color: #9AA3B5; border: 1.5px solid #39415A;
+  font-size: 15px; font-weight: 700; letter-spacing: 1.2px; padding: 12px 24px; border-radius: 8px; cursor: pointer;
+}
+.howto-keys { margin-top: 14px; font-size: 12.5px; letter-spacing: .6px; color: #737B8C; }
+
+/* results */
+#screen-end { align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 30%, #171C29 0%, #0B0D12 70%); }
+.end-card { width: 620px; background: #12151F; border: 1.5px solid #2A3049; border-radius: 14px; padding: 66px 40px 26px; position: relative; }
+#end-stamp {
+  position: absolute; top: 16px; right: 30px; transform: rotate(-6deg);
+  font-size: 30px; font-weight: 800; letter-spacing: 3px; color: #D8A657;
+  border: 3px solid #D8A657; border-radius: 8px; padding: 3px 14px;
+}
+#end-stamp.lost { color: #E2604C; border-color: #E2604C; }
+#end-ledger { margin-top: 6px; }
+.ledger-row { display: flex; justify-content: space-between; font-size: 17px; padding: 7px 2px; border-bottom: 1px dashed #2A3049; color: #D8DCE6; }
+.ledger-row b { color: #ECE5D8; }
+.ledger-row.neg b { color: #E2604C; }
+#end-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; }
+#end-total-row span { font-size: 15px; letter-spacing: 3px; color: #9AA3B5; }
+#end-total { font-size: 42px; color: #D8A657; }
+#end-meta { display: flex; gap: 26px; margin-top: 6px; font-size: 15px; letter-spacing: 1.5px; color: #9AA3B5; }
+#end-grade { color: #ECE5D8; font-weight: 800; }
+#end-solution { margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: #9AA3B5; }
+#end-solution b { color: #D8A657; letter-spacing: 1px; }
+.end-buttons { display: flex; gap: 14px; margin-top: 20px; }
