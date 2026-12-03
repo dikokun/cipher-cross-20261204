@@ -152,6 +152,19 @@ CC.wireInput = function (getState) {
       state.started = true;
       CC.hideReadCard();
       CC.audio.blip(520, 0.05);
+      // Speed of play: after a letter lands, walk the selection to the
+      // next still-blank glyph of the active entry, so a solver can type
+      // a whole word's new letters without touching the mouse.
+      if (!state.over && state.activeLabel) {
+        const entry = CC.entryByLabel(state, state.activeLabel);
+        const blanks = entry.cells.filter(function (cell) {
+          return !state.assign[CC.glyphAt(state, cell[0], cell[1])];
+        });
+        if (blanks.length) {
+          state.selectedCell = blanks[0].slice();
+          state.selectedGlyph = CC.glyphAt(state, blanks[0][0], blanks[0][1]);
+        }
+      }
       CC.afterMove(state);
     } else if (k === "Backspace") {
       ev.preventDefault();
