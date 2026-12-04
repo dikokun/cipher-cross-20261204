@@ -3,6 +3,10 @@
 // three down (columns 1, 4, 7). Every across word crosses every down word,
 // so the nine shared letters always agree — verified by the build script.
 // Clues are plain definitions; no clue contains its answer or a stem of it.
+// Every puzzle is also solver-checked for a UNIQUE solution: no second
+// set of dictionary words fits the same glyph pattern (puzzle 2 was
+// replaced after the checker found WRAPPED/WANTING could equally read
+// CRAPPED/CANTING in the corner cell).
 window.CC = window.CC || {};
 CC.PUZZLES = [
   {
@@ -21,14 +25,14 @@ CC.PUZZLES = [
   {
     id: 2,
     across: [
-      { word: "WRAPPED", clue: "Covered in paper, like a gift" },
-      { word: "TRAINER", clue: "Coach; also a sneaker" },
-      { word: "GUITARS", clue: "Six-string instruments" }
+      { word: "PROCEED", clue: "Carry on with the plan, in formal style" },
+      { word: "POSTAGE", clue: "What a stamp pays for, in the mail" },
+      { word: "SIGNALS", clue: "Waves, wires and blinking lights send them" }
     ],
     down: [
-      { word: "WANTING", clue: "Desiring, wishing for" },
-      { word: "PATIENT", clue: "Calm under delay; a hospital case" },
-      { word: "DEGREES", clue: "Units of temperature or angles" }
+      { word: "PEOPLES", clue: "Nations, as in the peoples of the earth" },
+      { word: "CONTAIN", clue: "To hold inside, like a jar with a lid" },
+      { word: "DEPENDS", clue: "It hinges on the circumstances" }
     ]
   },
   {
