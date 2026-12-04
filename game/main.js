@@ -86,9 +86,13 @@ CC.showEnd = function (state) {
 
 // --- deterministic demo states (screenshots) ---------------------------
 // Built with the real commit function, so every number on screen is one
-// the game itself can produce. Story: CERAMIC and CRICKET lock clean,
-// ACTRESS follows, TENSION is failed twice on its N and O glyphs, then
-// fixed and finished with 21 seconds left for a 654-point B.
+// the game itself can produce. The four shots tell one run's arc:
+// the how-to cover and the early shot sit in round 1 (CERAMIC and
+// CRICKET locked clean, the key half-cracked); the late shot is round 5
+// (PODCAST and PIRATES locked, ANIMALS slashed by a misread glyph, the
+// clock nearly gone); the end shot closes round 12 (RECEIPT failed
+// once on its P glyph, fixed, everything locked with 17 seconds left —
+// 668 points, grade B, best 1,041 from an earlier round).
 CC.lockReal = function (state, label) {
   const entry = CC.entryByLabel(state, label);
   entry.cells.forEach(function (cell) {
@@ -107,28 +111,36 @@ CC.demoEarly = function () {
 };
 
 CC.demoLate = function () {
-  const s = CC.newRound(0, 20261204);
+  const s = CC.newRound(4, 20261204);
   CC.lockReal(s, "1A");
   CC.lockReal(s, "1D");
-  CC.lockReal(s, "4D");
-  CC.assignLetter(s, s.cipher.letterToGlyph["N"], "A");
-  CC.assignLetter(s, s.cipher.letterToGlyph["O"], "U");
-  const tension = CC.entryByLabel(s, "7A");
-  CC.commitEntry(s, tension);
-  CC.commitEntry(s, tension);
-  s.timeLeft = 9;
-  CC.selectCell(s, 6, 4, false);
+  const animals = CC.entryByLabel(s, "4A");
+  animals.cells.forEach(function (cell) {
+    CC.assignLetter(s, CC.glyphAt(s, cell[0], cell[1]), s.grid[cell[0]][cell[1]]);
+  });
+  CC.assignLetter(s, s.cipher.letterToGlyph["N"], "B");
+  CC.commitEntry(s, animals);
+  s.timeLeft = 14;
+  CC.selectCell(s, 6, 1, false);
   return s;
 };
 
 CC.demoEnd = function () {
-  const s = CC.demoLate();
-  CC.assignLetter(s, s.cipher.letterToGlyph["N"], "N");
-  CC.assignLetter(s, s.cipher.letterToGlyph["O"], "O");
-  CC.commitEntry(s, CC.entryByLabel(s, "7A"));
-  CC.commitEntry(s, CC.entryByLabel(s, "4A"));
-  CC.commitEntry(s, CC.entryByLabel(s, "7D"));
-  s.timeLeft = 21;
+  const s = CC.newRound(11, 20261204);
+  CC.lockReal(s, "1A");
+  CC.lockReal(s, "1D");
+  const receipt = CC.entryByLabel(s, "4A");
+  receipt.cells.forEach(function (cell) {
+    CC.assignLetter(s, CC.glyphAt(s, cell[0], cell[1]), s.grid[cell[0]][cell[1]]);
+  });
+  CC.assignLetter(s, s.cipher.letterToGlyph["P"], "B");
+  CC.commitEntry(s, receipt);
+  CC.assignLetter(s, s.cipher.letterToGlyph["P"], "P");
+  CC.commitEntry(s, receipt);
+  CC.lockReal(s, "4D");
+  CC.lockReal(s, "7A");
+  CC.lockReal(s, "7D");
+  s.timeLeft = 17;
   CC.finishRound(s, true);
   return s;
 };
