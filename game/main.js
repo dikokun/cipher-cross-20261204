@@ -142,6 +142,7 @@ CC.boot = function () {
     '<div class="demo-cell">' + CC.sigilSVG(1, 34) + '<div class="demo-letter">C</div></div>' +
     '<div class="demo-cell">' + CC.sigilSVG(1, 34) + '<div class="demo-letter">C</div></div>' +
     '<div class="demo-note">One shape hides one letter — here the Chevron is C, in every word on the grid.</div>';
+  CC.renderMini(CC.demoEarly());
 
   CC.wireInput(function () { return CC.currentState; });
 

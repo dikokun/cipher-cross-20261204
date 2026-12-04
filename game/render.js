@@ -114,6 +114,35 @@ CC.renderHint = function (state) {
   hint.innerHTML = "Type a letter for the selected glyph.";
 };
 
+// The how-to screen's side panel: the demo-early position rendered as a
+// small read-only board, so the cover shows a real round, not just rules.
+CC.renderMini = function (state) {
+  const wrap = CC.el("mini-board");
+  if (!wrap) return;
+  const active = CC.entryByLabel(state, state.activeLabel);
+  const activeCells = {};
+  if (active) active.cells.forEach(function (cell) { activeCells[CC.key(cell[0], cell[1])] = true; });
+  let html = "";
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+    const ch = state.grid[r][c];
+    if (!ch) { html += '<div class="cell black"></div>'; continue; }
+    const glyph = state.cipher.letterToGlyph[ch];
+    const letter = state.assign[glyph];
+    const classes = ["cell", "open"];
+    if (activeCells[CC.key(r, c)]) classes.push("in-entry");
+    if (state.selectedCell && state.selectedCell[0] === r && state.selectedCell[1] === c) classes.push("selected");
+    const inLocked = state.entries.some(function (e) {
+      return state.locked[e.label] && e.cells.some(function (cell) { return cell[0] === r && cell[1] === c; });
+    });
+    if (inLocked) classes.push("locked-cell");
+    if (!letter) classes.push("unassigned");
+    html += '<div class="' + classes.join(" ") + '">' +
+      '<span class="slug">' + CC.sigilSVG(glyph, 12) + "</span>" +
+      '<span class="letter">' + (letter || "") + "</span></div>";
+  }
+  wrap.innerHTML = html;
+};
+
 CC.showToast = function (text, good, sticky) {
   const toast = CC.el("toast");
   toast.textContent = text;
